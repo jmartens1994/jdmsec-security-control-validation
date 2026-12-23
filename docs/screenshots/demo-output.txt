@@ -1,0 +1,21 @@
+$ python -m unittest discover -s tests -v
+test_audit_tamper_detected (test_security_core.SecurityTests.test_audit_tamper_detected) ... ok
+test_denied_unauthorized_investigation (test_security_core.SecurityTests.test_denied_unauthorized_investigation) ... ok
+test_duplicate_finding_rejected (test_security_core.SecurityTests.test_duplicate_finding_rejected) ... ok
+test_evidence_required (test_security_core.SecurityTests.test_evidence_required) ... ok
+test_no_skipped_states (test_security_core.SecurityTests.test_no_skipped_states) ... ok
+test_read_permission (test_security_core.SecurityTests.test_read_permission) ... ok
+test_separation_of_duties (test_security_core.SecurityTests.test_separation_of_duties) ... ok
+test_unknown_role_denied (test_security_core.SecurityTests.test_unknown_role_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+
+$ python demo.py
+analyst  -> investigating | Reproduced synthetic version mismatch
+analyst  -> mitigated     | Applied synthetic package update in test environment
+reviewer -> verified      | Verified synthetic version and negative retest
+Audit integrity: PASS (3 events)
+Invalid transition rejected: InvalidTransition
